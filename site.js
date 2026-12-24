@@ -60,12 +60,8 @@ if (form) {
       const response = await fetch(WAITLIST_URL, { method: 'POST', body: data });
       const result = await response.json();
       if (!result.ok) throw new Error(result.error || '');
-      const first = result.position <= FIRST_INVITES;
-      document.getElementById('waitlist-done-title').textContent =
-        first ? 'You’re in the first ' + FIRST_INVITES + '.' : 'You’re on the list.';
-      document.getElementById('waitlist-done-text').textContent =
-        'You are number ' + result.position + '. ' +
-        (first ? 'We will email your invite.' : 'We will email you when your country opens.');
+      document.getElementById('waitlist-done-title').textContent = 'You’re in the first ' + FIRST_INVITES + '.';
+      document.getElementById('waitlist-done-text').textContent = 'We will email your invite.';
       form.hidden = true;
       done.hidden = false;
     } catch (err) {
