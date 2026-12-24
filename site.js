@@ -37,36 +37,6 @@ if (tabs.length) {
   restart();
 }
 
-// ---------- Demo page: the chat flow ----------
-const chat = document.getElementById('chat');
-if (chat) {
-  let step = 0;
-  let timer = null;
-  const rules = {
-    is0: (s) => s === 0, is2: (s) => s === 2, is3: (s) => s === 3,
-    show1: (s) => s >= 1, show2: (s) => s >= 2, show3: (s) => s >= 3, show4: (s) => s >= 4
-  };
-  const go = (next, clinic) => {
-    clearTimeout(timer);
-    step = next;
-    if (clinic) document.querySelectorAll('[data-clinic]').forEach((el) => { el.textContent = clinic; });
-    document.querySelectorAll('[data-if]').forEach((el) => {
-      const on = rules[el.dataset.if](step);
-      if (el.hidden === on) el.hidden = !on;
-    });
-    chat.scrollTo({ top: chat.scrollHeight, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-    if (step === 3) timer = setTimeout(() => go(4), 7000);
-  };
-  document.addEventListener('click', (event) => {
-    const pick = event.target.closest('[data-pick]');
-    if (pick) return go(2, pick.dataset.pick);
-    const button = event.target.closest('[data-go]');
-    if (button) go(Number(button.dataset.go));
-  });
-  // Keep the newest message in view while the call transcript appears.
-  setInterval(() => { if (step >= 3) chat.scrollTop = chat.scrollHeight; }, 600);
-}
-
 // ---------- Waitlist form ----------
 const form = document.getElementById('waitlist-form');
 if (form) {

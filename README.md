@@ -8,7 +8,8 @@ A plain static site: no build step, no framework.
 | `crew.html` | The crew page (`/crew`) |
 | `demo.html` | The phone demo (`/demo`) |
 | `privacy.html` | Privacy policy (`/privacy`) |
-| `site.js` | Hero video, demo tabs, chat demo and the signup form |
+| `site.js` | Hero video, landing-page demo tabs and the signup form |
+| `demo.js` | The interactive chat demo on `/demo` |
 | `assets/` | Hero video, poster and crew images |
 | `vercel.json` | Clean URLs and caching for Vercel |
 | `apps-script/Code.gs` | Copy of the Google Apps Script that saves signups |
